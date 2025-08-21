@@ -1,0 +1,124 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px; /* 增加一點內邊距，避免內容貼邊 */
+    box-sizing: border-box;
+}
+
+h1 {
+    color: #333;
+}
+
+.keyboard-container {
+    display: flex;
+    justify-content: center; /* 水平置中 */
+    align-items: flex-start; /* 頂部對齊 */
+    gap: 30px; /* 增加鍵盤區塊間的距離 */
+    padding: 20px;
+    background-color: #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.main-keyboard, .extra-keyboard, .numpad {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.row {
+    display: flex;
+    gap: 5px;
+    height: 45px; /* 賦予 row 最小高度，避免空 row 消失 */
+}
+
+.key {
+    min-width: 40px;
+    height: 40px;
+    background-color: #fff;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #555;
+    transition: background-color 0.2s, transform 0.1s;
+    user-select: none;
+    padding: 0 5px; /* 增加一點內邊距 */
+    box-sizing: border-box;
+}
+
+.key.pressed {
+    background-color: #4CAF50; /* 綠色 */
+    color: white;
+    transform: scale(0.95);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* --- 特殊寬度按鍵 --- */
+.key.wide {
+    flex-grow: 1; /* 使用 flex-grow 自動填充寬度，比固定寬度更有彈性 */
+    min-width: 60px;
+}
+
+.key.extra-wide {
+    flex-grow: 4;
+}
+
+/* --- 數字鍵盤專用樣式 (已修正) --- */
+.key.wide-vertical {
+    height: 85px; /* Numpad Add & Enter */
+}
+
+.key.wide-horizontal {
+    min-width: 85px; /* Numpad 0 */
+}
+
+/* --- Arrow keys specific layout --- */
+.extra-keyboard .row:nth-last-child(1) {
+    justify-content: center; /* 讓最後一排的左右下方向鍵居中對齊 */
+}
+
+.instructions {
+    margin: 20px 0;
+    max-width: 600px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+#startButton {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background-color: #007BFF;
+    color: white;
+    border-radius: 5px;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+#startButton:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}
+
+#startButton:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+.test-complete-message {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #008000;
+    font-weight: bold;
+    text-align: center;
+}
